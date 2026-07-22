@@ -1,32 +1,41 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 
-const queryClient = new QueryClient();
+import { AppShell } from '@/components/AppShell';
+import Onboarding from '@/pages/Onboarding';
+import Dashboard from '@/pages/Dashboard';
+import Opportunities from '@/pages/Opportunities';
+import Mentor from '@/pages/Mentor';
+import Roadmap from '@/pages/Roadmap';
+import Community from '@/pages/Community';
+import Profile from '@/pages/Profile';
+import NotFound from '@/pages/not-found';
 
-function Home() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Replit Agent is building...
-        </h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Your app will appear here once it's ready.
-        </p>
-      </div>
-    </div>
-  );
-}
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: false,
+    },
+  },
+});
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <AppShell>
+      <Switch>
+        <Route path="/" component={Onboarding} />
+        <Route path="/dashboard" component={Dashboard} />
+        <Route path="/opportunities" component={Opportunities} />
+        <Route path="/mentor" component={Mentor} />
+        <Route path="/roadmap" component={Roadmap} />
+        <Route path="/community" component={Community} />
+        <Route path="/profile" component={Profile} />
+        <Route component={NotFound} />
+      </Switch>
+    </AppShell>
   );
 }
 
