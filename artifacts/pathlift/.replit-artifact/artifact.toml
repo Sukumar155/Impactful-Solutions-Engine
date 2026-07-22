@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "PathLift"
+version = "1.0.0"
+id = "artifacts/pathlift"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25423
+
+[services.development]
+run = "pnpm --filter @workspace/pathlift run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pathlift", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/pathlift/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25423"
+BASE_PATH = "/"
